@@ -1,5 +1,3 @@
-require "formula"
-
 class Mdt < Formula
   desc "Generate frequency tables used by Modeller and IMP"
   homepage "https://salilab.org/mdt/"
@@ -8,12 +6,12 @@ class Mdt < Formula
   license "GPL-2.0-or-later"
   revision 2
 
-  depends_on "patchelf" => :build if OS.linux?
   depends_on "cmake" => :build
+  depends_on "patchelf" => :build if OS.linux?
   depends_on "swig" => :build
   depends_on "glib"
+  depends_on "python@3.15"
   depends_on "salilab/salilab/modeller"
-  depends_on "python@3.15" => :recommended
 
   # Fix build with modern NumPy
   patch do
@@ -31,9 +29,9 @@ class Mdt < Formula
     hdf5_formula = Formula["hdf5@1.14.6"]
 
     if build.with? "python@3.15"
-      python_version = Language::Python.major_minor_version Formula["python@3.15"].opt_bin/"python3.15"
-      python_framework = Formula["python@3.15"].opt_prefix/"Frameworks/Python.framework/Versions/#{python_version}"
-      py3_binary = Formula["python@3.15"].opt_prefix/"bin/python3.15"
+      python_version = Language::Python.major_minor_version formula_opt_bin("python@3.15")/"python3.15"
+      python_framework = formula_opt_prefix("python@3.15")/"Frameworks/Python.framework/Versions/#{python_version}"
+      py3_binary = formula_opt_bin("python@3.15")/"bin/python3.15"
       py3_lib = "#{python_framework}/lib/libpython#{python_version}.dylib"
       py3_inc = "#{python_framework}/Headers"
       py3_sitepack = "#{lib}/python#{python_version}/site-packages"
@@ -60,7 +58,7 @@ class Mdt < Formula
   end
 
   test do
-    pythons = [Formula["python@3.15"].opt_bin/"python3.15"]
+    pythons = [formula_opt_bin("python@3.15")/"python3.15"]
     pythons.each do |python|
       system python, "-c", "import mdt"
     end
