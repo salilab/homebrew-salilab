@@ -243,7 +243,7 @@ libraries.
     end
 
     if build.with? "python@3.15"
-      pyver = Language::Python.major_minor_version Formula["python@3.15"].opt_bin/"python3.15"
+      pyver = Language::Python.major_minor_version formula_opt_bin("python@3.15")/"python3.15"
       File.open("modeller.pth", "w") do |file|
         file.puts "#{prefix}/modlib"
       end
@@ -276,13 +276,13 @@ libraries.
 
     # Build Python 3.15 extension from SWIG inputs
     if build.with? "python@3.15"
-      pyver = Language::Python.major_minor_version Formula["python@3.15"].opt_bin/"python3.15"
+      pyver = Language::Python.major_minor_version formula_opt_bin("python@3.15")/"python3.15"
       Dir.chdir("#{prefix}/src/swig/") do
         system "swig", "-python", "-keyword", "-nodefaultctor",
                "-nodefaultdtor", "-noproxy", "modeller.i"
         # Avoid possible confusion between Python 2 and Python 3 site modules
         ENV.delete("PYTHONPATH")
-        system Formula["python@3.15"].opt_bin/"python3.15", "setup.py", "build"
+        system formula_opt_bin("python@3.15")/"python3.15", "setup.py", "build"
         (lib/"python#{pyver}/site-packages").install Dir["build/lib.*/_modeller.*so"]
         File.delete("modeller_wrap.c")
         rm_rf("build")
