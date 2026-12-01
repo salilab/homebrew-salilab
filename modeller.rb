@@ -1,5 +1,3 @@
-require "formula"
-
 class Modeller < Formula
   desc "Homology or comparative modeling of protein structures"
   homepage "https://salilab.org/modeller/"
@@ -11,8 +9,8 @@ class Modeller < Formula
 
   depends_on "patchelf" => :build if OS.linux?
   depends_on "pkg-config" => :build
-  depends_on "swig" => :build
   depends_on "python-setuptools" => :build
+  depends_on "swig" => :build
   depends_on "gettext"
   depends_on "glib"
   depends_on "salilab/salilab/hdf5@1.14.6"
@@ -58,29 +56,29 @@ class Modeller < Formula
 
     pyver = Language::Python.major_minor_version "python"
     inreplace "#{modtop}/bin/mod#{version}" do |s|
-      s.gsub! /^(MODINSTALL.*)=.*/, "\\1=#{prefix}"
+      s.gsub!(/^(MODINSTALL.*)=.*/, "\\1=#{prefix}")
       if OS.linux?
-        s.gsub! /(EXECUTABLE_TYPE\w+)=.*;/, "\\1=#{exetype};"
-        s.gsub! /ARCHBINDIR=bin/, "ARCHBINDIR=modbin"
+        s.gsub!(/(EXECUTABLE_TYPE\w+)=.*;/, "\\1=#{exetype};")
+        s.gsub! "ARCHBINDIR=bin", "ARCHBINDIR=modbin"
       else
-        s.gsub! /\/bin\/\$\{EXECUTABLE\}/, "/modbin/${EXECUTABLE}"
+        s.gsub! "/bin/${EXECUTABLE}", "/modbin/${EXECUTABLE}"
       end
 
       # Find _modeller.so in Python path
-      s.gsub! /^# run the/, "export PYTHONPATH=#{lib}/python#{pyver}/site-packages\n\n#run the"
+      s.gsub!(/^# run the/, "export PYTHONPATH=#{lib}/python#{pyver}/site-packages\n\n#run the")
     end
 
     # Rename Modeller's 'bin' directory to 'modbin', since the contents are
     # (mostly) not binaries (and otherwise Homebrew will link them into
     # /usr/local/bin). Also, point DYNLIB to a different location (see below)
     inreplace "#{modtop}/modlib/libs.lib" do |s|
-      s.gsub! /^(BIN_MODELLER.*)\/bin/, "\\1/modbin"
-      s.gsub! /^(DYNLIB.*)\/lib/, "\\1/dynlib"
+      s.gsub!(%r{^(BIN_MODELLER.*)/bin}, "\\1/modbin")
+      s.gsub!(%r{^(DYNLIB.*)/lib}, "\\1/dynlib")
     end
 
     inreplace "#{modtop}/src/swig/setup.py" do |s|
-      s.gsub! /^exetype =.*$/, "exetype = \"#{exetype}\""
-      s.gsub! /\/lib\//, "/dynlib/"
+      s.gsub!(/^exetype =.*$/, "exetype = \"#{exetype}\"")
+      s.gsub! "/lib/", "/dynlib/"
     end
 
     sover = "14"
