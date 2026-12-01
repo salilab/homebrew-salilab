@@ -300,17 +300,16 @@ libraries.
     else
       pkgconfig_extras = " -Wl,-rpath-link,#{prefix}/dylib/#{exetype}"
     end
-    File.open(lib/"pkgconfig/modeller.pc", "w") do |file|
-      file.puts %Q(prefix=/usr
-exec_prefix=/usr
+    (lib/"pkgconfig/modeller.pc").write <<~EOS
+      prefix=/usr
+      exec_prefix=/usr
 
-Name: Modeller
-Description: Comparative modeling by satisfaction of spatial restraints
-Version: #{version}
-Libs: -L#{prefix}/dynlib/#{exetype} -lmodeller#{pkgconfig_extras}
-Cflags: -I#{prefix}/src/include -I#{prefix}/src/include/#{exetype}
-)
-    end
+      Name: Modeller
+      Description: Comparative modeling by satisfaction of spatial restraints
+      Version: #{version}
+      Libs: -L#{prefix}/dynlib/#{exetype} -lmodeller#{pkgconfig_extras}
+      Cflags: -I#{prefix}/src/include -I#{prefix}/src/include/#{exetype}
+    EOS
   end
 
   def post_install
@@ -318,7 +317,7 @@ Cflags: -I#{prefix}/src/include -I#{prefix}/src/include/#{exetype}
       lines = File.readlines("#{etc}/modeller/license")
       if lines.size >= 1
         inreplace "#{prefix}/modlib/modeller/config.py" do |s|
-          s.gsub! /XXXX/, lines[0].chomp
+          s.gsub! "XXXX", lines[0].chomp
         end
       end
     end
