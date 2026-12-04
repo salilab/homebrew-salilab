@@ -1,11 +1,10 @@
 class Modeller < Formula
   desc "Homology or comparative modeling of protein structures"
   homepage "https://salilab.org/modeller/"
-  url "https://salilab.org/modeller/10.8/modeller-10.8-mac.pax.gz" if OS.mac?
-  sha256 "76272ed9485f5b6bc07826cef686ab3abed0ec81bc8f0a3e622ecdcae74d780b" if OS.mac?
-  url "https://salilab.org/modeller/10.8/modeller-10.8.tar.gz" if OS.linux?
-  sha256 "dde99dcad8e2945d48f9d87ea21addfad90f61ade14bbd7a7ad38b72530c5927" if OS.linux?
-  revision 1
+  url "https://salilab.org/modeller/10.9/modeller-10.9-mac.pax.gz" if OS.mac?
+  sha256 "af6cefd9978254b776e6fb0adb982ed5f5d83560ea9bb1b41b3c5a496bd36067" if OS.mac?
+  url "https://salilab.org/modeller/10.9/modeller-10.9.tar.gz" if OS.linux?
+  sha256 "a68d36456fdc199c8a12a4d3234f6d4b788adcdd151acfe810d0671fc0115071" if OS.linux?
 
   depends_on "patchelf" => :build if OS.linux?
   depends_on "pkg-config" => :build
@@ -19,14 +18,6 @@ class Modeller < Formula
 
   # otherwise python3 setup.py build cannot find pkg-config
   env :std
-
-  # Fix build with SWIG 4.5
-  patch do
-    url "https://salilab.org/homebrew/patches/modeller-swig45-mac.patch" if OS.mac?
-    sha256 "cd746e0fbd1addb9a858f8deaf35035b6db98cf6ecd031b0859ae95b1bd6295f" if OS.mac?
-    url "https://salilab.org/homebrew/patches/modeller-swig45-linux.patch" if OS.linux?
-    sha256 "7c5898e96b09d2d6e96ddd3e636c38271e25f5dea6aefca72ceb93d0dc25c705" if OS.linux?
-  end
 
   def install
     # Set default SOURCE_DATE_EPOCH
