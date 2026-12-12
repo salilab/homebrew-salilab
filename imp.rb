@@ -8,6 +8,9 @@ class Imp < Formula
 
   bottle do
     root_url "https://salilab.org/homebrew/bottles"
+    sha256 arm64_tahoe:       "4dc594d15c6f9ca54a88d10cd87c8162543f78b9d51cfe570fd1be5e004cf1eb"
+    sha256 arm64_sequoia:     "ba07086891a536133e19b6c16ca41e145b32d13fbea4e0f52a9d66dddd135f39"
+    sha256 arm64_golden_gate: "db6f3fb4376f0ed2139a494e9a781fb3ea3fb83fcaacc314cd4c5431072c0ff0"
   end
 
   depends_on "cereal" => :build
