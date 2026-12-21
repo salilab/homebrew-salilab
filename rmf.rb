@@ -7,6 +7,9 @@ class Rmf < Formula
 
   bottle do
     root_url "https://salilab.org/homebrew/bottles"
+    sha256 arm64_tahoe:       "30cb2061a1c806694d619649baab256aa448c91bb66088b9d7c7284f80a8e468"
+    sha256 arm64_sequoia:     "ad984eed3e4ba670065064bf5206d3fa904f8bbb94d0a1bf6d7c021f4bd77b2d"
+    sha256 arm64_golden_gate: "6b544ed4e163233536628f1c8d10217493cdfa7f52070f306c3ea638fedbcf31"
   end
 
   depends_on "cmake" => :build
