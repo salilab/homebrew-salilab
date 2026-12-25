@@ -4,12 +4,10 @@ class Imp < Formula
   url "https://integrativemodeling.org/2.26.0/download/imp-2.26.0.tar.gz"
   sha256 "ceb55af471dcf2cac348dc49c4d5c422f01ab7048ff5f0011932a6936623d1e2"
   license all_of: ["LGPL-2.1-only", "GPL-3.0-only"]
+  revision 1
 
   bottle do
     root_url "https://salilab.org/homebrew/bottles"
-    sha256 arm64_tahoe:       "bd78c3dfc279b616a57f6564e31491af8d0793057c55e3660724d75fc7846278"
-    sha256 arm64_sequoia:     "908e9d727bce4fe2096ef1122eab2d8776670a12a6ea6460d9c7527f009a9d32"
-    sha256 arm64_golden_gate: "b0eeee3f133fdcf99eb9178048bcffcaf58acef6492576530164992af8ef8b25"
   end
 
   depends_on "cereal" => :build
